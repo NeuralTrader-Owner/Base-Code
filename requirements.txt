@@ -1,0 +1,30 @@
+# ══════════════════════════════════════════════════════════════
+# NEXUS Trading System v6.0 — requirements.txt
+# ══════════════════════════════════════════════════════════════
+#
+# Instalação rápida:
+#   pip install -r requirements.txt
+#
+# Opcional (dados reais via MT5):
+#   pip install MetaTrader5
+#   O terminal MetaTrader 5 deve estar aberto e logado.
+#
+# Rodar:
+#   uvicorn main:app --reload --port 8000
+# ══════════════════════════════════════════════════════════════
+
+# ── API / Servidor ────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0      # inclui websockets + httptools (mais rápido)
+pydantic>=2.7.0
+
+# ── Async / Concorrência ──────────────────────────────────────
+anyio>=4.3.0                   # backend async do FastAPI/Starlette
+
+# ── MT5 (opcional — remove se não usar dados reais) ───────────
+# MetaTrader5>=5.0.45          # só disponível no Windows
+
+# ── Dev / Debug (opcional) ───────────────────────────────────
+# httpx>=0.27.0                # para testes da API
+# pytest>=8.0.0
+# pytest-asyncio>=0.23.0
